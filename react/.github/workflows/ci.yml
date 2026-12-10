@@ -1,3 +1,4 @@
+
 name: React Express CI
 
 on:
@@ -22,11 +23,11 @@ jobs:
           node-version: 20
 
       - name: Install frontend dependencies
-        working-directory: ./my-project
+        working-directory: ./react
         run: npm ci
 
       - name: Build frontend
-        working-directory: ./my-project
+        working-directory: ./react
         run: npm run build
 
       - name: Install backend dependencies
