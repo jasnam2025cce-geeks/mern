@@ -1,0 +1,23 @@
+services:
+  # React Frontend
+  frontend:
+    build:
+      context: ./react/react_project
+      dockerfile: Dockerfile
+    container_name: pulseworks-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+  # Node.js Backend
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: pulseworks-backend
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./server/.env
+    restart: unless-stopped
